@@ -1,0 +1,19 @@
+[Unit]
+Description=invest-kronos live trader (Kronos-base, paper-first)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/invest-kronos
+Environment=PYTHONUNBUFFERED=1
+# Paper-mode is default per config.json. To enable live trading you must:
+#   1. flip broker.mode to "binance_us" in config.json
+#   2. set KX_I_UNDERSTAND_REAL_MONEY=yes in this unit's Environment
+#   3. systemctl --user daemon-reload && systemctl --user restart invest-kronos
+ExecStart=%h/invest-kronos/.venv/bin/python -m scripts.run_forever
+Restart=on-failure
+RestartSec=15
+
+[Install]
+WantedBy=default.target

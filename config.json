@@ -1,0 +1,41 @@
+{
+  "_doc": "invest-kronos live config. Edit by hand; the runner re-reads on each tick start.",
+  "_version": "1.0.0",
+
+  "runner": {
+    "symbol": "BTCUSDT",
+    "interval": "1h",
+    "lookback": 360,
+    "horizon": 24,
+    "n_samples": 30,
+    "temperature": 0.6,
+    "top_p": 0.90,
+    "tick_skew_seconds": 60,
+    "dashboard_path": "demo.html"
+  },
+
+  "strategy": {
+    "p_long_enter": 0.65,
+    "p_long_exit":  0.50,
+    "min_expected_move_bps": 25.0,
+    "magnitude_to_pct": 200.0,
+    "max_pct_per_trade": 25.0,
+    "stop_loss_bps": 300.0,
+    "envelope_exit": true
+  },
+
+  "risk": {
+    "killswitch_path": "var/killswitch.json",
+    "max_forecast_age_s": 7200,
+    "daily_loss_pct": 5.0,
+    "max_pct_per_trade": 25.0,
+    "max_pct_total": 90.0
+  },
+
+  "broker": {
+    "mode": "paper",
+    "starting_capital_usd": 1000.0,
+    "fee_bps": 60.0,
+    "slippage_bps": 5.0
+  }
+}
